@@ -1,0 +1,13 @@
+# Robots.txt pentru Service Roti Bucuresti
+# https://www.robotstxt.org/robotstxt.html
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://serviceroti.ro/sitemap.xml
+
+# Blocheaza accesul la fisiere de sistem
+Disallow: /api/
+Disallow: /_next/
+Disallow: /static/
