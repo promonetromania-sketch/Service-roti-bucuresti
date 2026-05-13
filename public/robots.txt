@@ -1,0 +1,9 @@
+# Robots.txt pentru Vulcanizare Cafy București
+# https://www.robotstxt.org/robotstxt.html
+
+User-agent: *
+Allow: /
+
+Sitemap: https://serviceroti.ro/sitemap.xml
+
+Disallow: /api/
