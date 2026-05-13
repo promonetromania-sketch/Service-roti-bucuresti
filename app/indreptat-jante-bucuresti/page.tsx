@@ -22,6 +22,7 @@ import {
 } from "lucide-react"
 import { IndreptatJanteFaq } from "./indreptat-jante-faq"
 import { ServicePageSchema } from "@/components/schema-org"
+import { absoluteUrl } from "@/lib/site-seo"
 
 /** Imagini dedicate paginii — `public/images/indreptat-jante/` */
 const IJ = {
@@ -40,13 +41,13 @@ export const metadata: Metadata = {
   keywords:
     "indreptat jante bucuresti, jante indoite, vulcanizare sector 2, vulcanizare sector 5, pantelimon, rahova, colentina, echilibrare roti",
   alternates: {
-    canonical: "https://serviceroti.ro/indreptat-jante-bucuresti",
+    canonical: absoluteUrl("/indreptat-jante-bucuresti"),
   },
   openGraph: {
     title: "Îndreptat Jante București Sector 2, Sector 3 și Sector 5",
     description:
       "Diagnostic și îndreptare jante după impact, cu recomandări pentru echilibrare și siguranță la rulare.",
-    url: "https://serviceroti.ro/indreptat-jante-bucuresti",
+    url: absoluteUrl("/indreptat-jante-bucuresti"),
     images: [OG_IMAGE],
   },
   twitter: {

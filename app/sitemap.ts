@@ -1,7 +1,8 @@
 import { MetadataRoute } from "next"
+import { SITE_URL } from "@/lib/site-seo"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://serviceroti.ro"
+  const baseUrl = SITE_URL
 
   return [
     {

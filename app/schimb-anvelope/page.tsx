@@ -10,6 +10,7 @@ import { Phone, CheckCircle, RefreshCw, Gauge, Settings, Star, MapPin } from "lu
 import Link from "next/link"
 import Image from "next/image"
 import { ServicePageSchema } from "@/components/schema-org"
+import { absoluteUrl } from "@/lib/site-seo"
 
 export const metadata: Metadata = {
   title: "Schimb Anvelope București | Sector 2, Sector 3 și Sector 5",
@@ -18,12 +19,12 @@ export const metadata: Metadata = {
   keywords:
     "schimb anvelope bucuresti, montare anvelope, echilibrare roti, anvelope vara, anvelope iarna, sector 2, sector 3, sector 5",
   alternates: {
-    canonical: "https://serviceroti.ro/schimb-anvelope-bucuresti",
+    canonical: absoluteUrl("/schimb-anvelope-bucuresti"),
   },
   openGraph: {
     title: "Schimb Anvelope București | Sector 2, Sector 3 și Sector 5",
     description: "Schimb anvelope rapid în București, aproape de tine, cu echilibrare profesională.",
-    url: "https://serviceroti.ro/schimb-anvelope-bucuresti",
+    url: absoluteUrl("/schimb-anvelope-bucuresti"),
     images: ["/service-roti-bucuresti/images/page-schimb-anvelope.jpg"],
   },
   twitter: {

@@ -10,6 +10,7 @@ import { Phone, CheckCircle, Warehouse, Shield, Tag, Thermometer, Eye, Bell } fr
 import Link from "next/link"
 import Image from "next/image"
 import { ServicePageSchema } from "@/components/schema-org"
+import { absoluteUrl } from "@/lib/site-seo"
 
 export const metadata: Metadata = {
   title: "Hotel Anvelope București | Sector 2, Sector 3 și Sector 5",
@@ -18,12 +19,12 @@ export const metadata: Metadata = {
   keywords:
     "hotel anvelope bucuresti, depozitare anvelope, pastrare anvelope, sector 2, sector 3, sector 5, stocare anvelope",
   alternates: {
-    canonical: "https://serviceroti.ro/hotel-anvelope-bucuresti",
+    canonical: absoluteUrl("/hotel-anvelope-bucuresti"),
   },
   openGraph: {
     title: "Hotel Anvelope București | Sector 2, Sector 3 și Sector 5",
     description: "Depozitare anvelope în siguranță, aproape de tine, în 4 locații din București.",
-    url: "https://serviceroti.ro/hotel-anvelope-bucuresti",
+    url: absoluteUrl("/hotel-anvelope-bucuresti"),
     images: ["/service-roti-bucuresti/images/page-hotel-anvelope.jpg"],
   },
   twitter: {

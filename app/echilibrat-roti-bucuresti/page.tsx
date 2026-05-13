@@ -24,6 +24,7 @@ import {
 } from "lucide-react"
 import { EchilibratRotiFaq } from "./echilibrat-roti-faq"
 import { ServicePageSchema } from "@/components/schema-org"
+import { absoluteUrl } from "@/lib/site-seo"
 
 /** Imagini dedicate — `public/images/echilibrare roti/` (URL public începe cu `/images/...`) */
 const ER = {
@@ -45,13 +46,13 @@ export const metadata: Metadata = {
   keywords:
     "echilibrat roti bucuresti, echilibrare roti sector 2, echilibrare roti sector 5, vibrații volan, vulcanizare pantelimon, rahova, colentina",
   alternates: {
-    canonical: "https://serviceroti.ro/echilibrat-roti-bucuresti",
+    canonical: absoluteUrl("/echilibrat-roti-bucuresti"),
   },
   openGraph: {
     title: "Echilibrat Roți București Sector 2, Sector 3 și Sector 5",
     description:
       "Echilibrare roți profesională pentru confort și uzură uniformă — Pantelimon, Colentina, Rahova, Republica și zone învecinate.",
-    url: "https://serviceroti.ro/echilibrat-roti-bucuresti",
+    url: absoluteUrl("/echilibrat-roti-bucuresti"),
     images: [OG_IMAGE],
   },
   twitter: {

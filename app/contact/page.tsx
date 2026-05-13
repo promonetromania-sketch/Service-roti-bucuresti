@@ -8,6 +8,7 @@ import { Phone, Mail, Clock, MessageCircle } from "lucide-react"
 import Image from "next/image"
 import { LocationCard } from "@/components/location-card"
 import { siteLocations } from "@/lib/locations-data"
+import { absoluteUrl } from "@/lib/site-seo"
 import { PageCTAStrip } from "@/components/sections/cta"
 
 export const metadata: Metadata = {
@@ -17,13 +18,13 @@ export const metadata: Metadata = {
   keywords:
     "contact vulcanizare bucuresti, locatii service anvelope, program vulcanizare, sector 2, sector 3, sector 5",
   alternates: {
-    canonical: "https://serviceroti.ro/contact",
+    canonical: absoluteUrl("/contact"),
   },
   openGraph: {
     title: "Contact Vulcanizare București | 4 locații",
     description:
       "Vezi cea mai apropiată locație și contactează rapid service-ul de anvelope din București.",
-    url: "https://serviceroti.ro/contact",
+    url: absoluteUrl("/contact"),
     images: ["/service-roti-bucuresti/images/page-contact.jpg"],
   },
   twitter: {
@@ -77,13 +78,18 @@ export default function ContactPage() {
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
                   <Button asChild className="h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
-                    <a href="tel:0724028290">
+                    <a href="tel:0724028290" data-analytics-location="contact_hero_phone">
                       <Phone className="h-4 w-4 mr-2" />
                       Sună acum pentru programare
                     </a>
                   </Button>
                   <Button asChild variant="outline" className="h-12 font-semibold">
-                    <a href="https://wa.me/40724028290" target="_blank" rel="noopener noreferrer">
+                    <a
+                      href="https://wa.me/40724028290"
+                      data-analytics-location="contact_hero_whatsapp"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       <MessageCircle className="h-4 w-4 mr-2" />
                       WhatsApp rapid
                     </a>

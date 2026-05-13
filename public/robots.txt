@@ -4,6 +4,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://serviceroti.ro/sitemap.xml
+Sitemap: https://www.vulcanizarecafy.ro/sitemap.xml
 
 Disallow: /api/

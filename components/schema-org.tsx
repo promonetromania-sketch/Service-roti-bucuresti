@@ -1,5 +1,5 @@
 import { HOME_HERO_IMAGE, siteLocations } from "@/lib/locations-data"
-import { SITE_EMAIL, SITE_NAME, SITE_PHONE, SITE_URL } from "@/lib/site-seo"
+import { SITE_EMAIL, SITE_ICON_PATH, SITE_NAME, SITE_PHONE, SITE_URL } from "@/lib/site-seo"
 
 const SCHEMA_IMAGE = `${SITE_URL}${HOME_HERO_IMAGE}`
 const ORGANIZATION_ID = `${SITE_URL}/#organization`
@@ -72,7 +72,7 @@ export function OrganizationSchema() {
         url: SITE_URL,
         email: SITE_EMAIL,
         telephone: SITE_PHONE,
-        logo: `${SITE_URL}/service-roti-bucuresti/icon.svg`,
+        logo: `${SITE_URL}${SITE_ICON_PATH}`,
         image: SCHEMA_IMAGE,
         address: {
           "@type": "PostalAddress",

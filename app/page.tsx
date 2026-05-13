@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { HOME_HERO_IMAGE } from "@/lib/locations-data"
+import { absoluteUrl } from "@/lib/site-seo"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { FloatingContact } from "@/components/floating-contact"
@@ -17,12 +18,12 @@ export const metadata: Metadata = {
   description:
     "Vulcanizare București, schimb anvelope, hotel anvelope și reparații pană în Sector 2, Sector 3 și Sector 5. 4 locații aproape de tine, deschise zilnic.",
   alternates: {
-    canonical: "https://serviceroti.ro/",
+    canonical: absoluteUrl("/"),
   },
   openGraph: {
     title: "Vulcanizare București Sector 2, Sector 3 și Sector 5",
     description: "Servicii rapide de vulcanizare și anvelope în București, cu 4 locații în apropiere.",
-    url: "https://serviceroti.ro/",
+    url: absoluteUrl("/"),
     images: [
       {
         url: HOME_HERO_IMAGE,

@@ -21,6 +21,7 @@ import {
 import Link from "next/link"
 import Image from "next/image"
 import { ServicePageSchema } from "@/components/schema-org"
+import { absoluteUrl } from "@/lib/site-seo"
 
 export const metadata: Metadata = {
   title: "Reparații Pană București | Sector 2, Sector 3 și Sector 5",
@@ -29,12 +30,12 @@ export const metadata: Metadata = {
   keywords:
     "reparatii pana bucuresti, vulcanizare pana, reparatie cauciuc, sector 2, sector 3, sector 5, urgenta pana",
   alternates: {
-    canonical: "https://serviceroti.ro/reparatii-pana-bucuresti",
+    canonical: absoluteUrl("/reparatii-pana-bucuresti"),
   },
   openGraph: {
     title: "Reparații Pană București | Sector 2, Sector 3 și Sector 5",
     description: "Reparații pană rapide în București, cu intervenție profesionistă aproape de tine.",
-    url: "https://serviceroti.ro/reparatii-pana-bucuresti",
+    url: absoluteUrl("/reparatii-pana-bucuresti"),
     images: ["/service-roti-bucuresti/images/page-reparatii-pana.jpg"],
   },
   twitter: {

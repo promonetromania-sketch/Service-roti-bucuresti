@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Send } from "lucide-react"
 import { CONTACT_FORM_RECIPIENT_EMAIL } from "@/lib/contact-form"
+import { trackContactFormSubmit } from "@/lib/analytics"
 
 const serviceLabels: Record<string, string> = {
   vulcanizare: "Vulcanizare Auto",
@@ -68,6 +69,7 @@ export function ContactForm() {
     setIsSubmitting(true)
 
     const serviceLabel = serviceLabels[service] ?? service
+    trackContactFormSubmit({ service: serviceLabel, location: "contact_form" })
     const subject = encodeURIComponent("Mesaj formular contact - Vulcanizare Cafy")
     const body = encodeURIComponent(
       [

@@ -5,7 +5,11 @@ import Link from "next/link"
 /** Compact conversion strip pentru homepage — înlocuiește banda roșie foarte înaltă */
 export function CTA() {
   return (
-    <section className="relative overflow-hidden border-t border-black/10 bg-gradient-to-r from-primary via-red-600 to-red-700 py-8 text-primary-foreground sm:py-9 lg:py-10">
+    <section
+      className="relative overflow-hidden border-t border-black/10 bg-gradient-to-r from-primary via-red-600 to-red-700 py-8 text-primary-foreground sm:py-9 lg:py-10"
+      data-analytics-cta="homepage_cta"
+      data-analytics-location="homepage_cta"
+    >
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.07]"
         aria-hidden
@@ -69,7 +73,11 @@ export function PageCTAStrip({
   secondaryHref = "/contact#locatii",
 }: PageCTAStripProps) {
   return (
-    <section className="relative overflow-hidden border-t border-black/10 bg-gradient-to-r from-primary via-red-600 to-red-700 py-7 text-primary-foreground sm:py-8 lg:py-9">
+    <section
+      className="relative overflow-hidden border-t border-black/10 bg-gradient-to-r from-primary via-red-600 to-red-700 py-7 text-primary-foreground sm:py-8 lg:py-9"
+      data-analytics-cta="page_cta"
+      data-analytics-location="page_cta"
+    >
       <div className="pointer-events-none absolute inset-y-0 left-0 w-px bg-white/15" aria-hidden />
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-4 px-4 md:flex-row md:items-center md:justify-between md:gap-8">
         <div className="max-w-xl">

@@ -99,6 +99,7 @@ export function Footer() {
               <li>
                 <a
                   href="tel:0724028290"
+                  data-analytics-location="footer"
                   className="flex items-center gap-2 text-secondary-foreground/70 hover:text-primary transition-colors text-sm"
                 >
                   <Phone className="h-4 w-4 text-primary" />

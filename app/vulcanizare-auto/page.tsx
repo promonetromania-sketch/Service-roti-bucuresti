@@ -22,6 +22,7 @@ import {
 import Link from "next/link"
 import Image from "next/image"
 import { ServicePageSchema } from "@/components/schema-org"
+import { absoluteUrl } from "@/lib/site-seo"
 
 export const metadata: Metadata = {
   title: "Vulcanizare Auto București | Sector 2, Sector 3 și Sector 5",
@@ -30,12 +31,12 @@ export const metadata: Metadata = {
   keywords:
     "vulcanizare auto bucuresti, vulcanizare sector 2, vulcanizare sector 3, vulcanizare sector 5, reparatii anvelope, vulcanizare profesionala",
   alternates: {
-    canonical: "https://serviceroti.ro/vulcanizare-auto-bucuresti",
+    canonical: absoluteUrl("/vulcanizare-auto-bucuresti"),
   },
   openGraph: {
     title: "Vulcanizare Auto București | Sector 2, Sector 3 și Sector 5",
     description: "Vulcanizare rapidă în Sector 2, Sector 3 și Sector 5, aproape de tine, cu 4 locații în București.",
-    url: "https://serviceroti.ro/vulcanizare-auto-bucuresti",
+    url: absoluteUrl("/vulcanizare-auto-bucuresti"),
     images: ["/service-roti-bucuresti/images/page-vulcanizare.jpg"],
   },
   twitter: {

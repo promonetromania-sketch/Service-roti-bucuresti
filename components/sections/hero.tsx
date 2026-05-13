@@ -64,7 +64,7 @@ export function Hero() {
                 size="lg"
                 className="h-12 min-w-[200px] justify-center border border-red-400/30 bg-primary px-5 text-center text-[15px] font-semibold text-white shadow-[0_8px_28px_rgba(0,0,0,0.35)] transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-red-700 hover:text-white hover:shadow-[0_14px_40px_rgba(220,38,38,0.38)] active:translate-y-0 sm:h-[52px] sm:w-auto"
               >
-                <a href="tel:0724028290">
+                <a href="tel:0724028290" data-analytics-location="hero">
                   <Phone className="mr-2 h-[18px] w-[18px] shrink-0" />
                   Sună pentru programare
                 </a>

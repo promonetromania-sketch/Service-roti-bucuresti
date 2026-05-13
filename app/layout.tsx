@@ -1,10 +1,14 @@
 import type { Metadata } from 'next'
 import { HOME_HERO_IMAGE } from '@/lib/locations-data'
-import { absoluteUrl, SECTORS_LABEL, SITE_NAME } from '@/lib/site-seo'
+import { GOOGLE_SITE_VERIFICATION } from '@/lib/analytics-config'
+import { absoluteUrl, SECTORS_LABEL, SITE_ICON_PATH, SITE_NAME, SITE_URL } from '@/lib/site-seo'
 import { Inter, Montserrat } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { AnalyticsTracking } from '@/components/analytics-tracking'
 import { HomePageSchemas } from '@/components/schema-org'
 import { CookieConsent } from '@/components/cookie-consent'
+import { MarketingAnalytics } from '@/components/marketing-analytics'
+import { ConsentModeInit } from '@/components/marketing-analytics-scripts'
 import './globals.css'
 
 const inter = Inter({
@@ -21,7 +25,7 @@ const montserrat = Montserrat({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://serviceroti.ro'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `${SITE_NAME} | Vulcanizare, Schimb Anvelope și Service Roți`,
     template: `%s | ${SITE_NAME}`,
@@ -35,11 +39,17 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: '/service-roti-bucuresti/icon.svg',
+        url: SITE_ICON_PATH,
         type: 'image/svg+xml',
       },
     ],
-    apple: '/service-roti-bucuresti/icon.svg',
+    shortcut: SITE_ICON_PATH,
+    apple: [
+      {
+        url: SITE_ICON_PATH,
+        type: 'image/svg+xml',
+      },
+    ],
   },
   openGraph: {
     title: SITE_NAME,
@@ -68,6 +78,13 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  ...(GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
 }
 
 export default function RootLayout({
@@ -78,6 +95,7 @@ export default function RootLayout({
   return (
     <html lang="ro" className="bg-background">
       <head>
+        <ConsentModeInit />
         <HomePageSchemas />
       </head>
       <body className={`${inter.variable} ${montserrat.variable} overflow-x-hidden font-sans antialiased`}>
@@ -89,6 +107,8 @@ export default function RootLayout({
         </a>
         {children}
         <CookieConsent />
+        <MarketingAnalytics />
+        <AnalyticsTracking />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

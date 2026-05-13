@@ -3,24 +3,23 @@
 import Link from "next/link"
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
-
-const COOKIE_KEY = "vulcanizare-cafy-cookie-consent-v1"
-
-type ConsentState = "pending" | "essential" | "all"
+import {
+  getStoredConsent,
+  persistConsent,
+  restoreStoredConsent,
+  type ConsentValue,
+} from "@/lib/cookie-consent"
 
 export function CookieConsent() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(COOKIE_KEY)
-    if (!stored) setVisible(true)
+    restoreStoredConsent()
+    if (!getStoredConsent()) setVisible(true)
   }, [])
 
-  const persistConsent = (value: ConsentState) => {
-    window.localStorage.setItem(COOKIE_KEY, value)
-    document.documentElement.dataset.analyticsConsent = value === "all" ? "granted" : "denied"
-    document.documentElement.dataset.marketingConsent = value === "all" ? "granted" : "denied"
-    document.documentElement.dataset.recaptchaConsent = value === "all" ? "granted" : "denied"
+  const handleChoice = (value: ConsentValue) => {
+    persistConsent(value)
     setVisible(false)
   }
 
@@ -34,8 +33,8 @@ export function CookieConsent() {
     >
       <div className="mx-auto flex max-w-lg flex-col gap-3 sm:mx-0 sm:max-w-none">
         <p className="text-xs leading-snug text-card-foreground">
-          Folosim cookie-uri esențiale și, după consimțământ, cookie-uri pentru Google Analytics, Microsoft
-          Clarity, Google Ads și reCAPTCHA. Detalii în{" "}
+          Folosim cookie-uri esențiale și, după consimțământ, cookie-uri pentru Google Analytics și Microsoft
+          Clarity. Detalii în{" "}
           <Link href="/politica-cookie" className="font-semibold text-primary underline-offset-4 hover:underline">
             Politica de cookie-uri
           </Link>{" "}
@@ -48,27 +47,13 @@ export function CookieConsent() {
           </Link>
           .
         </p>
-        <div
-          className="hidden"
-          aria-hidden
-          data-consent-slot="google-analytics"
-          data-consent-slot-id="[GA_MEASUREMENT_ID]"
-        />
-        <div
-          className="hidden"
-          aria-hidden
-          data-consent-slot="microsoft-clarity"
-          data-consent-slot-id="[CLARITY_PROJECT_ID]"
-        />
-        <div className="hidden" aria-hidden data-consent-slot="google-ads" data-consent-slot-id="[GOOGLE_ADS_ID]" />
-        <div className="hidden" aria-hidden data-consent-slot="recaptcha" data-consent-slot-id="[RECAPTCHA_SITE_KEY]" />
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
           <Button
             type="button"
             size="sm"
             variant="outline"
             className="h-9 shrink-0 px-4 max-sm:w-full"
-            onClick={() => persistConsent("essential")}
+            onClick={() => handleChoice("essential")}
           >
             Doar esențiale
           </Button>
@@ -76,7 +61,7 @@ export function CookieConsent() {
             type="button"
             size="sm"
             className="h-9 shrink-0 bg-primary px-5 text-primary-foreground hover:bg-primary/90 max-sm:w-full"
-            onClick={() => persistConsent("all")}
+            onClick={() => handleChoice("all")}
           >
             Accept toate
           </Button>
