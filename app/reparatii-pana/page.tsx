@@ -164,7 +164,7 @@ export default function ReparatiiPanaPage() {
                 
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center">
                   <Button asChild size="lg" className="w-full sm:w-auto min-w-[220px] h-14 px-6 justify-center text-center bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
-                    <a href="tel:0724028290">
+                    <a href="tel:0729088920">
                       <Phone className="h-5 w-5 mr-2" />
                       Sună acum pentru programare
                     </a>
@@ -416,7 +416,7 @@ export default function ReparatiiPanaPage() {
                 size="lg"
                 className="h-12 min-w-[200px] bg-primary font-semibold text-primary-foreground shadow-[0_10px_32px_rgba(220,38,38,0.32)] transition-[transform,box-shadow] duration-200 hover:-translate-y-px hover:bg-primary/92 sm:h-[52px]"
               >
-                <a href="tel:0724028290">
+                <a href="tel:0729088920">
                   <Phone className="mr-2 h-5 w-5" />
                   Sună acum
                 </a>

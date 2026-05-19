@@ -1,22 +1,24 @@
-import { HOME_HERO_IMAGE, siteLocations } from "@/lib/locations-data"
+import { HOME_HERO_IMAGE, locationSlug, locationTelephone, siteLocations } from "@/lib/locations-data"
 import { SITE_EMAIL, SITE_ICON_PATH, SITE_NAME, SITE_PHONE, SITE_URL } from "@/lib/site-seo"
 
 const SCHEMA_IMAGE = `${SITE_URL}${HOME_HERO_IMAGE}`
 const ORGANIZATION_ID = `${SITE_URL}/#organization`
 const WEBSITE_ID = `${SITE_URL}/#website`
-const LOCAL_BUSINESS_ID = `${SITE_URL}/#localbusiness`
 
 const AREA_SERVED = [
   { "@type": "City", name: "București" },
   { "@type": "AdministrativeArea", name: "Sector 2 București" },
   { "@type": "AdministrativeArea", name: "Sector 3 București" },
   { "@type": "AdministrativeArea", name: "Sector 5 București" },
+  { "@type": "AdministrativeArea", name: "Sector 6 București" },
   { "@type": "Place", name: "Pantelimon" },
   { "@type": "Place", name: "Doamna Ghica" },
   { "@type": "Place", name: "Colentina" },
   { "@type": "Place", name: "Dudești-Pantelimon" },
   { "@type": "Place", name: "Republica" },
   { "@type": "Place", name: "Rahova" },
+  { "@type": "Place", name: "Militari" },
+  { "@type": "Place", name: "Chiajna" },
 ]
 
 const SERVICE_CATALOG = [
@@ -52,6 +54,14 @@ const SERVICE_CATALOG = [
   },
 ]
 
+function buildSameAs() {
+  return [
+    process.env.NEXT_PUBLIC_FACEBOOK_URL,
+    process.env.NEXT_PUBLIC_INSTAGRAM_URL,
+    process.env.NEXT_PUBLIC_GOOGLE_BUSINESS_URL,
+  ].filter((url): url is string => Boolean(url?.trim()))
+}
+
 function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
     <script
@@ -62,6 +72,8 @@ function JsonLd({ data }: { data: Record<string, unknown> }) {
 }
 
 export function OrganizationSchema() {
+  const sameAs = buildSameAs()
+
   return (
     <JsonLd
       data={{
@@ -80,10 +92,16 @@ export function OrganizationSchema() {
           addressCountry: "RO",
         },
         areaServed: AREA_SERVED,
-        sameAs: [
-          "https://www.facebook.com/serviceroti",
-          "https://www.instagram.com/serviceroti",
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: SITE_PHONE,
+            contactType: "customer service",
+            areaServed: "RO",
+            availableLanguage: ["ro"],
+          },
         ],
+        ...(sameAs.length > 0 ? { sameAs } : {}),
       }}
     />
   )
@@ -105,66 +123,72 @@ export function WebSiteSchema() {
   )
 }
 
-export function LocalBusinessSchema() {
+export function LocationBusinessSchemas() {
   return (
-    <JsonLd
-      data={{
-        "@context": "https://schema.org",
-        "@type": "AutoRepair",
-        "@id": LOCAL_BUSINESS_ID,
-        name: SITE_NAME,
-        description:
-          "Service anvelope profesional în București. Vulcanizare auto, schimb anvelope, hotel anvelope, echilibrare roți, îndreptare jante și reparații pană.",
-        url: SITE_URL,
-        telephone: SITE_PHONE,
-        email: SITE_EMAIL,
-        priceRange: "$$",
-        image: SCHEMA_IMAGE,
-        parentOrganization: { "@id": ORGANIZATION_ID },
-        address: siteLocations.map((location) => ({
-          "@type": "PostalAddress",
-          streetAddress: location.address.split(",")[0],
-          addressLocality: "București",
-          addressCountry: "RO",
-        })),
-        openingHoursSpecification: [
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-              "Sunday",
-            ],
-            opens: "07:00",
-            closes: "21:30",
-          },
-        ],
-        areaServed: AREA_SERVED,
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: "Servicii Anvelope",
-          itemListElement: SERVICE_CATALOG.map((service) => ({
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: service.name,
-              description: service.description,
-              url: `${SITE_URL}${service.path}`,
-              provider: { "@id": LOCAL_BUSINESS_ID },
+    <>
+      {siteLocations.map((location) => {
+        const locationId = `${SITE_URL}/#location-${locationSlug(location.name)}`
+        const streetAddress = location.address.split(",")[0]?.trim() ?? location.address
+        const telephone = locationTelephone(location.phone)
+
+        return (
+          <JsonLd
+            key={locationId}
+            data={{
+              "@context": "https://schema.org",
+              "@type": "AutoRepair",
+              "@id": locationId,
+              name: `${SITE_NAME} - ${location.name}`,
+              description:
+                "Service anvelope profesional în București. Vulcanizare auto, schimb anvelope, hotel anvelope, echilibrare roți, îndreptare jante și reparații pană.",
+              url: `${SITE_URL}/contact#locatii`,
+              telephone,
+              email: SITE_EMAIL,
+              priceRange: "$$",
+              image: SCHEMA_IMAGE,
+              parentOrganization: { "@id": ORGANIZATION_ID },
+              address: {
+                "@type": "PostalAddress",
+                streetAddress,
+                addressLocality: "București",
+                addressCountry: "RO",
+              },
+              geo: {
+                "@type": "GeoCoordinates",
+                latitude: location.latitude,
+                longitude: location.longitude,
+              },
+              openingHoursSpecification: location.openingHoursSpecification,
               areaServed: AREA_SERVED,
-            },
-          })),
-        },
-        sameAs: [
-          "https://www.facebook.com/serviceroti",
-          "https://www.instagram.com/serviceroti",
-        ],
-      }}
-    />
+              contactPoint: [
+                {
+                  "@type": "ContactPoint",
+                  telephone,
+                  contactType: "customer service",
+                  areaServed: "București",
+                  availableLanguage: ["ro"],
+                },
+              ],
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: "Servicii Anvelope",
+                itemListElement: SERVICE_CATALOG.map((service) => ({
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: service.name,
+                    description: service.description,
+                    url: `${SITE_URL}${service.path}`,
+                    provider: { "@id": locationId },
+                    areaServed: AREA_SERVED,
+                  },
+                })),
+              },
+            }}
+          />
+        )
+      })}
+    </>
   )
 }
 
@@ -186,7 +210,7 @@ export function ServicePageSchema({
         description,
         url: `${SITE_URL}${path}`,
         serviceType: name,
-        provider: { "@id": LOCAL_BUSINESS_ID },
+        provider: { "@id": ORGANIZATION_ID },
         areaServed: AREA_SERVED,
       }}
     />
@@ -217,7 +241,7 @@ export function HomePageSchemas() {
     <>
       <OrganizationSchema />
       <WebSiteSchema />
-      <LocalBusinessSchema />
+      <LocationBusinessSchemas />
     </>
   )
 }

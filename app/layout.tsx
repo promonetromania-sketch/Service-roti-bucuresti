@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   description: `Service anvelope profesional în București. Vulcanizare auto, schimb anvelope, hotel anvelope, echilibrare roți și reparații pană. 4 locații în ${SECTORS_LABEL}.`,
   keywords:
-    'vulcanizare bucuresti, schimb anvelope bucuresti, hotel anvelope, reparatii pana, echilibrare roti, vulcanizare cafy, sector 2, sector 3, sector 5',
+    'vulcanizare bucuresti, vulcanizare roti bucuresti, service roti bucuresti, schimb anvelope bucuresti, echilibrare roti bucuresti, hotel anvelope, reparatii pana, vulcanizare cafy, sector 2, sector 3, sector 5, militari, chiajna',
   alternates: {
     canonical: '/',
   },

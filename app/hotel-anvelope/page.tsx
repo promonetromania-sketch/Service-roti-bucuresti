@@ -156,7 +156,7 @@ export default function HotelAnvelopePage() {
                 
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center">
                   <Button asChild size="lg" className="w-full sm:w-auto min-w-[220px] h-14 px-6 justify-center text-center bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
-                    <a href="tel:0724028290">
+                    <a href="tel:0729088920">
                       <Phone className="h-5 w-5 mr-2" />
                       Sună acum pentru programare
                     </a>
@@ -275,7 +275,7 @@ export default function HotelAnvelopePage() {
                       ))}
                     </ul>
                     <Button asChild className={`w-full ${plan.popular ? 'bg-primary hover:bg-primary/90' : ''}`} variant={plan.popular ? 'default' : 'outline'}>
-                      <a href="tel:0724028290">
+                      <a href="tel:0729088920">
                         <Phone className="h-4 w-4 mr-2" />
                         Cere informații rapid
                       </a>

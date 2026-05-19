@@ -94,7 +94,7 @@ function CtaRow({
           size="lg"
           className="h-14 min-w-[220px] justify-center bg-primary px-6 font-semibold text-primary-foreground shadow-[0_8px_30px_rgba(220,38,38,0.35)] transition-transform duration-300 hover:bg-primary/92 hover:brightness-[1.03]"
         >
-          <a href="tel:0724028290">
+          <a href="tel:0729088920">
             <Phone className="mr-2 h-5 w-5 shrink-0" />
             Sună acum
           </a>
@@ -124,7 +124,7 @@ function CtaRow({
               : ""
           }`}
         >
-          <a href="tel:0724028290">Programează-te rapid</a>
+          <a href="tel:0729088920">Programează-te rapid</a>
         </Button>
       </div>
     </div>
@@ -194,7 +194,7 @@ function MidDarkCtaBand() {
             size="lg"
             className="h-14 min-w-[200px] bg-primary font-semibold text-primary-foreground shadow-[0_10px_40px_rgba(220,38,38,0.35)] transition-transform duration-300 hover:bg-primary/90"
           >
-            <a href="tel:0724028290">
+            <a href="tel:0729088920">
               <Phone className="mr-2 h-5 w-5" />
               Sună acum
             </a>
@@ -484,7 +484,7 @@ export default function IndreptatJantePage() {
               <MiniConversionStrip
                 kicker="Verificare rapidă"
                 title="Ai vibrații în volan? Verifică rapid jantele."
-                buttonHref="tel:0724028290"
+                buttonHref="tel:0729088920"
                 buttonLabel="Sună pentru diagnostic"
               />
             </div>
@@ -794,7 +794,7 @@ export default function IndreptatJantePage() {
               <MiniConversionStrip
                 kicker="Pregătire drum lung"
                 title="Îndreptare jante și echilibrare roți în Sector 2, Sector 3 și Sector 5."
-                buttonHref="tel:0724028290"
+                buttonHref="tel:0729088920"
                 buttonLabel="Sună acum"
               />
             </div>
@@ -1010,7 +1010,7 @@ export default function IndreptatJantePage() {
                 size="lg"
                 className="h-12 min-w-[200px] bg-secondary px-6 font-semibold text-secondary-foreground shadow-lg ring-2 ring-white/15 transition-transform duration-300 hover:bg-secondary/92 sm:h-[52px]"
               >
-                <a href="tel:0724028290">
+                <a href="tel:0729088920">
                   <Phone className="mr-2 h-5 w-5" />
                   Sună acum
                 </a>

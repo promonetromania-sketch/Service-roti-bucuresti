@@ -84,6 +84,8 @@ export function LocationCard({ location, imagePriority }: LocationCardProps) {
             >
               <a
                 href={location.mapUrl}
+                data-analytics-location="location_directions"
+                data-analytics-label={location.name}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-w-0 max-w-full items-center justify-center gap-2"

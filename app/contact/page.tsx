@@ -78,14 +78,14 @@ export default function ContactPage() {
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
                   <Button asChild className="h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
-                    <a href="tel:0724028290" data-analytics-location="contact_hero_phone">
+                    <a href="tel:0729088920" data-analytics-location="contact_hero_phone">
                       <Phone className="h-4 w-4 mr-2" />
                       Sună acum pentru programare
                     </a>
                   </Button>
                   <Button asChild variant="outline" className="h-12 font-semibold">
                     <a
-                      href="https://wa.me/40724028290"
+                      href="https://wa.me/40729088920"
                       data-analytics-location="contact_hero_whatsapp"
                       target="_blank"
                       rel="noopener noreferrer"
@@ -103,8 +103,8 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-1">Telefon Principal</h3>
-                      <a href="tel:0724028290" className="text-muted-foreground hover:text-primary transition-colors">
-                        0724 028 290
+                      <a href="tel:0729088920" className="text-muted-foreground hover:text-primary transition-colors">
+                        0729 088 920
                       </a>
                     </div>
                   </div>
@@ -170,7 +170,7 @@ export default function ContactPage() {
         <PageCTAStrip
           title="Programare rapidă sau întrebări?"
           description="Un apel scurt și confirmă timpul și locația optimă."
-          primaryLabel="0724 028 290"
+          primaryLabel="0729 088 920"
         />
       </main>
       <Footer />

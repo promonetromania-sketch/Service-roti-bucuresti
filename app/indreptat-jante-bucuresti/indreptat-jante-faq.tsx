@@ -6,6 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { FAQSchema } from "@/components/schema-org"
 
 const faqs = [
   {
@@ -71,25 +72,9 @@ const faqs = [
 ]
 
 export function IndreptatJanteFaq() {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  }
-
   return (
     <section className="relative border-y border-border/70 bg-gradient-to-b from-muted/40 via-muted/20 to-background py-10 lg:py-12">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      <FAQSchema faqs={faqs} />
       <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:max-w-6xl lg:px-8 xl:max-w-7xl xl:px-10">
         <div className="mx-auto mb-8 max-w-3xl text-center lg:mb-10 xl:max-w-4xl">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary sm:text-sm">

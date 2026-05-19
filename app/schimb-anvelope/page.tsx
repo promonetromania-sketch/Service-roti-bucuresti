@@ -159,7 +159,7 @@ export default function SchimbAnvelopePage() {
                     size="lg"
                     className="h-14 min-w-[220px] justify-center bg-primary px-6 text-center font-semibold text-primary-foreground hover:bg-primary/90"
                   >
-                    <a href="tel:0724028290">
+                    <a href="tel:0729088920">
                       <Phone className="mr-2 h-5 w-5" />
                       Sună acum pentru programare
                     </a>

@@ -5,6 +5,8 @@ export type AnalyticsEventName =
   | "whatsapp_click"
   | "contact_form_submit"
   | "cta_click"
+  | "maps_directions_click"
+  | "waze_directions_click"
 
 export type AnalyticsEventParams = {
   location?: string
@@ -58,4 +60,12 @@ export function trackContactFormSubmit(params: AnalyticsEventParams = {}) {
 
 export function trackCtaClick(params: AnalyticsEventParams = {}) {
   trackEvent("cta_click", params)
+}
+
+export function trackMapsDirectionsClick(params: AnalyticsEventParams = {}) {
+  trackEvent("maps_directions_click", params)
+}
+
+export function trackWazeDirectionsClick(params: AnalyticsEventParams = {}) {
+  trackEvent("waze_directions_click", params)
 }

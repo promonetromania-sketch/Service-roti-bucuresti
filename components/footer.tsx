@@ -98,12 +98,12 @@ export function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="tel:0724028290"
+                  href="tel:0729088920"
                   data-analytics-location="footer"
                   className="flex items-center gap-2 text-secondary-foreground/70 hover:text-primary transition-colors text-sm"
                 >
                   <Phone className="h-4 w-4 text-primary" />
-                  <span>0724 028 290</span>
+                  <span>0729 088 920</span>
                 </a>
               </li>
               <li>

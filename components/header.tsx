@@ -37,12 +37,12 @@ export function Header() {
         <div className="container mx-auto px-4 flex items-center justify-center text-sm text-primary-foreground">
           <div className="flex items-center gap-6">
             <a
-              href="tel:0724028290"
+              href="tel:0729088920"
               data-analytics-location="header_top"
               className="flex items-center gap-2 hover:text-accent transition-colors"
             >
               <Phone className="h-4 w-4" />
-              <span>0724 028 290</span>
+              <span>0729 088 920</span>
             </a>
             <span className="flex items-center gap-2">
               <MapPin className="h-4 w-4" />
@@ -106,7 +106,7 @@ export function Header() {
               size="default"
               className="h-10 bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
             >
-              <a href="tel:0724028290" data-analytics-location="header_desktop" className="inline-flex items-center gap-2">
+              <a href="tel:0729088920" data-analytics-location="header_desktop" className="inline-flex items-center gap-2">
                 <Phone className="h-4 w-4 shrink-0" />
                 Sună acum pentru programare
               </a>
@@ -116,7 +116,7 @@ export function Header() {
           {/* Mobile / tablet quick actions */}
           <div className="flex shrink-0 items-center gap-1.5 xl:hidden">
             <a
-              href="tel:0724028290"
+              href="tel:0729088920"
               data-analytics-location="header_mobile_quick"
               className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm transition-[transform,background-color] duration-200 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-secondary"
               aria-label="Sună acum pentru programare"
@@ -151,7 +151,7 @@ export function Header() {
               ))}
               <div className="mt-4 px-4">
                 <Button asChild className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
-                  <a href="tel:0724028290" data-analytics-location="header_mobile_menu">
+                  <a href="tel:0729088920" data-analytics-location="header_mobile_menu">
                     <Phone className="h-4 w-4 mr-2" />
                     Sună acum pentru programare
                   </a>

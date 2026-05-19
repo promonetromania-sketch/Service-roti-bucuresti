@@ -98,7 +98,7 @@ function CtaRow({ className = "", variant = "light" }: { className?: string; var
     <div className={`${wrap} ${className}`}>
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <Button asChild size="lg" className={btnPri}>
-          <a href="tel:0724028290">
+          <a href="tel:0729088920">
             <Phone className="mr-2 h-5 w-5 shrink-0" />
             Sună acum
           </a>
@@ -110,7 +110,7 @@ function CtaRow({ className = "", variant = "light" }: { className?: string; var
           </Link>
         </Button>
         <Button asChild variant="secondary" size="lg" className={variant === "dark" ? btnSecDark : btnSecLight}>
-          <a href="tel:0724028290">Programează-te rapid</a>
+          <a href="tel:0729088920">Programează-te rapid</a>
         </Button>
       </div>
     </div>
@@ -182,7 +182,7 @@ function MidDarkCtaBand() {
             size="lg"
             className="h-14 min-w-[200px] bg-primary font-semibold text-primary-foreground shadow-[0_12px_42px_rgba(220,38,38,0.38)] transition-all duration-300 hover:-translate-y-px hover:bg-primary/92"
           >
-            <a href="tel:0724028290">
+            <a href="tel:0729088920">
               <Phone className="mr-2 h-5 w-5" />
               Sună acum
             </a>
@@ -403,7 +403,7 @@ export default function EchilibratRotiPage() {
               <MiniConversionStrip
                 kicker="Primul pas simplu"
                 title="Te deranjează volanul la viteză? Sună și descrie simptomul."
-                buttonHref="tel:0724028290"
+                buttonHref="tel:0729088920"
                 buttonLabel="Sună acum"
               />
             </div>
@@ -762,7 +762,7 @@ export default function EchilibratRotiPage() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild className="bg-primary font-semibold shadow-md hover:bg-primary/92">
-                  <a href="tel:0724028290">Sună acum</a>
+                  <a href="tel:0729088920">Sună acum</a>
                 </Button>
                 <Button asChild variant="outline" className="border-2 border-primary/28 font-semibold hover:bg-muted/50">
                   <Link href="/contact#locatii">Vezi locațiile</Link>
@@ -837,7 +837,7 @@ export default function EchilibratRotiPage() {
                 size="lg"
                 className="h-12 min-w-[200px] bg-secondary px-6 font-semibold text-secondary-foreground shadow-lg ring-2 ring-white/18 transition-all duration-300 hover:-translate-y-px hover:bg-secondary/92 sm:h-[52px]"
               >
-                <a href="tel:0724028290">
+                <a href="tel:0729088920">
                   <Phone className="mr-2 h-5 w-5" />
                   Sună acum
                 </a>
