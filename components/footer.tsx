@@ -132,6 +132,17 @@ export function Footer() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-secondary-foreground/60 text-sm">
               © {new Date().getFullYear()} Vulcanizare Cafy București. Toate drepturile rezervate.
+              <span className="block md:inline md:before:content-['·'] md:before:mx-1.5">
+                Site realizat de{" "}
+                <a
+                  href="https://promonet.ro/realizare-site-uri"
+                  target="_blank"
+                  rel="noopener"
+                  className="hover:text-secondary-foreground transition-colors"
+                >
+                  PromoNet
+                </a>
+              </span>
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6">
               <Link
